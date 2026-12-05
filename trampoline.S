@@ -1,3 +1,10 @@
+// Copyright 2026 KSLengYu
+// SPDX-License-Identifier: Apache-2.0
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0
+
 // BtRpaFix x86_64 position-independent trampolines relocated at runtime into
 // bluetoothd's __TEXT tail zero cave. Data lives in bluetoothd's __DATA tail zero cave:
 //   _btrpa_table  (16 slots * 24 bytes = 384 bytes)
