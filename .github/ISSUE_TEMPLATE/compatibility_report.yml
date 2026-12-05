@@ -1,0 +1,54 @@
+name: Compatibility Report / 硬件与系统适配反馈
+description: Share whether BtRpaFix works on your macOS build & Bluetooth controller / 汇报不同系统版本与蓝牙芯片的适配结果
+title: "[Compatibility]: "
+labels: ["compatibility"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢分享你的测试结果！这能帮助其他黑苹果用户判断适用范围。
+        Thank you for sharing your test results to help other Hackintosh users!
+
+  - type: input
+    id: macos_version
+    attributes:
+      label: macOS Version & Build / 系统版本与编译号 (`sw_vers`)
+      placeholder: "macOS 26.7.3 (25G342)"
+    validations:
+      required: true
+
+  - type: input
+    id: hardware
+    attributes:
+      label: Bluetooth Controller & Driver Stack / 蓝牙芯片与驱动组合
+      placeholder: "MediaTek MT7925 (WTLWireless + BlueToolFixup)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: sysctl_output
+    attributes:
+      label: sysctl debug.btrpafix
+      description: 运行 `sysctl debug.btrpafix` 并粘贴完整输出 / Run `sysctl debug.btrpafix` and paste the output
+      render: shell
+    validations:
+      required: true
+
+  - type: dropdown
+    id: status
+    attributes:
+      label: Overall Status / 总体工作状态
+      options:
+        - "Passwords / sudo Watch double-click approval works / 密码与 sudo 手表双击确认正常"
+        - "Both double-click approval & Lock-screen Auto Unlock work (with Wi-Fi ranging) / 双击确认与锁屏自动解锁均正常"
+        - "Partial match or not working / 部分命中或未生效"
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional Notes / 补充说明
+      description: 可写明 boot-args、Apple Watch 型号/系统版本或特殊配置 / Optional notes (boot-args, Watch model/OS, special setup)
+    validations:
+      required: false

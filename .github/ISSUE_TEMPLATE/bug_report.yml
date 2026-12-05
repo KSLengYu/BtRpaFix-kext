@@ -1,0 +1,72 @@
+name: Bug Report / 问题反馈
+description: Report a bug, kernel/bluetoothd mismatch, or unlock failure / 反馈插件未命中、崩溃或解锁异常
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请尽可能完整填写以下环境与输出信息，方便快速定位问题。
+        Please fill in the environment and diagnostic outputs below to help diagnose the issue.
+
+  - type: input
+    id: macos_version
+    attributes:
+      label: macOS Version & Build / 系统版本与编译号 (`sw_vers`)
+      description: 运行 `sw_vers` 的输出 / Output of `sw_vers`
+      placeholder: "macOS 26.7.3 (25G342)"
+    validations:
+      required: true
+
+  - type: input
+    id: kext_versions
+    attributes:
+      label: BtRpaFix & Lilu Versions / 插件与 Lilu 版本及加载顺序
+      description: 请确认 `Lilu.kext` 在 `BtRpaFix.kext` 之前加载 / Confirm `Lilu.kext` loads before `BtRpaFix.kext`
+      placeholder: "BtRpaFix 0.2.0, Lilu 1.7.0 (Lilu -> BtRpaFix)"
+    validations:
+      required: true
+
+  - type: input
+    id: hardware
+    attributes:
+      label: Bluetooth & Wi-Fi Hardware / 蓝牙与网卡型号及驱动
+      description: 蓝牙控制器、Wi-Fi 网卡及所使用的驱动 kext / BT controller, Wi-Fi card, and kexts used
+      placeholder: "MT7925, WTLWireless 0.15.5, BlueToolFixup 2.7.2"
+    validations:
+      required: true
+
+  - type: textarea
+    id: sysctl_output
+    attributes:
+      label: sysctl debug.btrpafix
+      description: 在终端运行 `sysctl debug.btrpafix` 并粘贴结果 / Run `sysctl debug.btrpafix` and paste the output
+      render: shell
+    validations:
+      required: true
+
+  - type: textarea
+    id: kextstat_output
+    attributes:
+      label: kextstat | grep -E "Lilu|BtRpaFix"
+      description: 在终端运行 `kextstat | grep -E "Lilu|BtRpaFix"` 并粘贴结果 / Run `kextstat | grep -E "Lilu|BtRpaFix"` and paste the output
+      render: shell
+    validations:
+      required: false
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Problem Description & Steps to Reproduce / 问题描述与复现步骤
+      description: 清晰描述触发场景与实际表现 / Clearly describe what happened and how to reproduce it
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Kernel / sharingd Logs (Optional) / 相关日志（可选）
+      description: 如有 `-btrpafixdbg` 内核日志或 `sharingd` AutoUnlock 错误日志可附在此处 / Attach relevant `-btrpafixdbg` or `sharingd` logs if available
+      render: text
+    validations:
+      required: false
